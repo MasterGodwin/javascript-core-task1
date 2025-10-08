@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dynamic Import Example</title>
+</head>
+<body>
+  <h1>Dynamic Import Demo</h1>
+  <button id="loadBtn">Load Math Module</button>
+  <div id="output"></div>
+
+  <script type="module">
+    const btn = document.getElementById('loadBtn');
+    const output = document.getElementById('output');
+
+    btn.addEventListener('click', async () => {
+      // Dynamic import — module load ஆகும் only when button clicked
+      const math = await import('./mathUtils.js');
+
+      const a = 6, b = 3;
+
+      const results = [
+        `add(${a}, ${b}) = ${math.add(a, b)}`,
+        `subtract(${a}, ${b}) = ${math.subtract(a, b)}`,
+        `multiply(${a}, ${b}) = ${math.default(a, b)}`
+      ];
+
+      console.log("Dynamic Import Results:", results);
+      output.innerHTML = "<pre>" + results.join("\n") + "</pre>";
+    });
+  </script>
+</body>
+</html>

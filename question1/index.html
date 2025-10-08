@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ES Module demo</title>
+</head>
+<body>
+  <h1>ES Module demo</h1>
+  <div id="output"></div>
+
+  <script type="module">
+    // Default export comes without braces; named exports with braces
+    import multiply, { add, subtract } from './utils.js';
+
+    const a = 10, b = 5;
+
+    const results = [
+      `add(${a}, ${b}) = ${add(a,b)}`,
+      `subtract(${a}, ${b}) = ${subtract(a,b)}`,
+      `multiply(${a}, ${b}) = ${multiply(a,b)}`
+    ];
+
+    // Console-la kandu pidikka
+    results.forEach(r => console.log(r));
+
+    // Webpage-la show panna
+    document.getElementById('output').innerHTML =
+      '<pre>' + results.join('\n') + '</pre>';
+  </script>
+</body>
+</html>

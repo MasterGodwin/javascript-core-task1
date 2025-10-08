@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Class Import Example</title>
+</head>
+<body>
+  <h1>Class Import Demo</h1>
+  <div id="output"></div>
+
+  <script type="module">
+    import Car from './Car.js';  // Importing the class
+
+    const myCar = new Car("Tesla", "Model S");
+    console.log(myCar.details());
+
+    document.getElementById("output").textContent = myCar.details();
+  </script>
+</body>
+</html>
